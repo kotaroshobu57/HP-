@@ -1,0 +1,5 @@
+:HL["/HP-/_next/static/css/70fcb5330342118c.css","style"]
+:HL["/HP-/_next/static/css/bf4ae3b4378db4bd.css","style"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":{"n":"path","t":"c","k":"works/1","s":["_not-found","_global-error","icon.svg"]},"h":96,"c":"$Q2"}]]
+0:{"b":"BCxxBMOj7VF8gGwkBKBuO","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
