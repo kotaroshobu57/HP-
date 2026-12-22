@@ -1,0 +1,49 @@
+name: Publish AXIS demo
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: axis-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build:pages
+      - name: Check static output
+        run: |
+          test -f .pages-build/404.html
+          test -f .pages-build/works/6/index.html
+          find .pages-build -name '*.html' -exec grep -L 'noindex' {} + > missing.txt || true
+          test ! -s missing.txt
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .pages-build
+  deploy:
+    permissions:
+      pages: write
+      id-token: write
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
+      - name: Verify anonymous HTTPS
+        run: |
+          curl -fsSL --retry 5 --retry-delay 5 https://kotaroshobu57.github.io/HP-/ -o homepage.html
+          grep -q 'AXIS MOTOR WORKS' homepage.html
+          grep -q 'noindex' homepage.html
