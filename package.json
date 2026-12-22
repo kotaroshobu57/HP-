@@ -1,0 +1,30 @@
+{
+  "name": "axis-motor-works",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "test": "node tests.mjs",
+    "build:pages": "STATIC_SITE=1 NEXT_PUBLIC_BASE_PATH=/HP- SITE_URL=https://kotaroshobu57.github.io next build --webpack",
+    "deploy": "bash scripts/publish.sh"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-jp": "^5.3.2",
+    "framer-motion": "^15.0.3",
+    "lucide-react": "^1.95.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}
