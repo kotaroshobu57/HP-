@@ -60,3 +60,7 @@ npm run deploy
 ```
 
 静的出力の検索除外をチェックし、gh-pages に送信します。GitHub がその更新を検出して自動で配信します。配信元のファイルは直接編集しないでください。サイトのパスを変更するときは package.json の build:pages も変更します。GitHub Pages は無料枠の提供条件と制限に従います。独自ドメインや常時起動のサーバーは使いません。
+
+### GitHub Actions
+
+Publish AXIS demo は main の push で静的ビルドを確認します。Settings → Pages → Source が Deploy from a branch の間は gh-pages の更新で配信します。GitHub Actions に切り替えた場合のみ main のビルド結果を自動配信します。切替時は Settings → Environments → github-pages で main が許可されていることを確認し、Actions → Publish AXIS demo → Run workflow を実行します。公開URLの確認ジョブは認証なしで16ページとメイン写真を検査します。

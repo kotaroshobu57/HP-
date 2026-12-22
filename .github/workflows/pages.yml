@@ -10,8 +10,17 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      source: ${{ steps.mode.outputs.source }}
     runs-on: ubuntu-latest
     steps:
+      - id: mode
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: echo "source=$(gh api repos/$GITHUB_REPOSITORY/pages --jq .build_type)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -31,6 +40,7 @@ jobs:
         with:
           path: .pages-build
   deploy:
+    if: needs.build.outputs.source == 'workflow'
     permissions:
       pages: write
       id-token: write
@@ -42,8 +52,19 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v4
-      - name: Verify anonymous HTTPS
+  verify:
+    needs: [build, deploy]
+    if: always() && needs.build.result == 'success' && needs.deploy.result != 'failure'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify public pages without cookies or authorization
         run: |
-          curl -fsSL --retry 5 --retry-delay 5 https://kotaroshobu57.github.io/HP-/ -o homepage.html
-          grep -q 'AXIS MOTOR WORKS' homepage.html
-          grep -q 'noindex' homepage.html
+          root=https://kotaroshobu57.github.io/HP-
+          for path in "" body maintenance custom sales works works/{1..6} company faq privacy contact; do
+            curl -fsS --retry 4 --retry-delay 4 "$root/${path:+$path/}" -o page.html
+            grep -q 'AXIS MOTOR WORKS' page.html
+            grep -q 'name="robots" content="noindex' page.html
+            echo "OK /$path"
+          done
+          curl -fsS "$root/hero.webp" -o hero.webp
+          file hero.webp | grep -i webp
